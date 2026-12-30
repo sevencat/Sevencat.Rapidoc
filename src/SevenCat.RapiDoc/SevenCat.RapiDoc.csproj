@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- 支持 .NET 8 及以上：编译目标为 net8.0，可在任意更新的 ASP.NET Core 上运行 -->
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>SevenCat.RapiDoc</RootNamespace>
+    <AssemblyName>SevenCat.RapiDoc</AssemblyName>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>sevencat.rapidoc</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>sevencat</Authors>
+    <Description>RapiDoc for ASP.NET Core (.NET 8+): serves an interactive OpenAPI reference (&lt;rapi-doc&gt;) from your app, with the bundle embedded as gzip and Chinese interface texts by default.</Description>
+    <PackageTags>rapidoc;rapidoc-integration;openapi;swagger;api-reference;documentation;aspnetcore;zh</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/rapi-doc/RapiDoc</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/rapi-doc/RapiDoc</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <InternalsVisibleTo Include="SevenCat.RapiDoc.Tests" />
+  </ItemGroup>
+
+  <!--
+    rapidoc 发布文件（脚本包、声明文件、integration.json 及其 lang/*.js 语言包）以 gzip 形式内嵌进程序集，
+    运行期由 RapiDocBundle 读取：客户端支持 gzip 时直接发送压缩体，否则回退到解压后的明文。
+    修改 assets/ 后执行 npm run pack-assets 重新生成 assets-packed/。
+  -->
+  <ItemGroup>
+    <!-- 默认资源名 = RootNamespace + Link 路径（目录作命名空间、/ 换成 .），即 SevenCat.RapiDoc.Assets.lang.zh.js.gz -->
+    <EmbeddedResource Include="assets-packed\**\*.gz">
+      <Link>Assets\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </EmbeddedResource>
+    <None Include="assets-packed\**\*.gz" Pack="false" />
+    <!-- 第三方声明也作为包内文件随行 -->
+    <None Include="assets/rapidoc-min.js.LICENSE.txt" Pack="true" PackagePath="/THIRD-PARTY-NOTICES.txt" />
+  </ItemGroup>
+
+  <Target Name="CheckRapiDocAssets" BeforeTargets="BeforeBuild">
+    <Error
+      Condition="!Exists('assets-packed/rapidoc-min.js.gz') Or !Exists('assets-packed/rapidoc-min.js.LICENSE.txt.gz') Or !Exists('assets-packed/integration.json.gz') Or !Exists('assets-packed/lang/zh.js.gz')"
+      Text="The rapidoc bundle is missing from src/SevenCat.RapiDoc/assets-packed. Put the rapidoc files in assets/ and run npm run pack-assets (see README.md)." />
+  </Target>
+
+</Project>

@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/examples/">
+    <Project Path="examples/SevenCat.RapiDoc.Example.Net8/SevenCat.RapiDoc.Example.Net8.csproj" />
+    <Project Path="examples/SevenCat.RapiDoc.Example.Net10/SevenCat.RapiDoc.Example.Net10.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/SevenCat.RapiDoc/SevenCat.RapiDoc.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SevenCat.RapiDoc.Tests/SevenCat.RapiDoc.Tests.csproj" />
+  </Folder>
+</Solution>

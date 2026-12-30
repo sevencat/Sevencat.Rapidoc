@@ -1,0 +1,10 @@
+{
+  "name": "sevencat-rapidoc",
+  "private": true,
+  "type": "module",
+  "description": "SevenCat.RapiDoc：支持 .NET 8+ 的 RapiDoc 集成，中文界面，资源以 gzip 内嵌。",
+  "scripts": {
+    "pack-assets": "node scripts/pack-assets.mjs",
+    "check-assets": "node scripts/pack-assets.mjs --check"
+  }
+}

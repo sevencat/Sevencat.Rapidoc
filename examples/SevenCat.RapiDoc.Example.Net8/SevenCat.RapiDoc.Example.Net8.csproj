@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <!-- .NET 8 示例：目标框架 net8.0 -->
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- .NET 8 没有内置的 AddOpenApi()，用 Swashbuckle 生成 OpenAPI 文档 -->
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+    <PackageReference Include="Swashbuckle.AspNetCore.Annotations" Version="6.5.0" />
+    <ProjectReference Include="../../src/SevenCat.RapiDoc/SevenCat.RapiDoc.csproj" />
+  </ItemGroup>
+
+</Project>
