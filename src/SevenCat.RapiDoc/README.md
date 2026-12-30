@@ -1,8 +1,14 @@
-# SevenCat.RapiDoc
+# sevencat.rapidoc
+
+> 源码与使用文档：[github.com/sevencat/Sevencat.Rapidoc](https://github.com/sevencat/Sevencat.Rapidoc)
 
 在 ASP.NET Core 应用中提供 [RapiDoc](https://rapidocui.com) API 文档页面：面向 OpenAPI 文档的交互式参考页面，并带有可发起请求的控制台。
 
 本库仿照 `RapiDoc.AspNetCore` 实现，支持 .NET 8 及以上；内置 `rapidoc` 发布的所有文件以 **gzip 压缩形式嵌入程序集**（无需随应用附带静态目录），默认界面语言为中文（`zh`），可切换为英文或其他内置语言。
+
+```bash
+dotnet add package sevencat.rapidoc
+```
 
 ```csharp
 using SevenCat.RapiDoc;
@@ -83,4 +89,6 @@ app.MapRapiDoc("/reference", options =>
 
 ## 版本
 
-当前内置 rapidoc 16.2.0（dist 分支构建，含语言包）。.NET 8 或更高版本。MIT。
+当前版本 `0.1.0`，内置 rapidoc 16.2.0（dist 分支构建，含语言包）。.NET 8 或更高版本。MIT。
+
+需要完整文档（浅色主题、中文界面、自定义路径、内联文档、CDN、反向代理、常见问题等）请访问 [docs/usage.md](https://github.com/sevencat/Sevencat.Rapidoc/blob/main/docs/usage.md)。
