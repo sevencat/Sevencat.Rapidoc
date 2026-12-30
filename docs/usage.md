@@ -348,6 +348,24 @@ src/SevenCat.RapiDoc/
 - 修改 `assets/` 后执行 `npm run pack-assets` 重新生成 `assets-packed/`；`npm run check-assets` 检查它们是否一致。
 - 本包内置 rapidoc **16.2.0**（见 `RAPIDOC_VERSION` 与 `integration.json`）。
 
+### 离线与网络依赖
+
+默认配置下，页面运行期不依赖任何外部网络资源：
+
+- 页面只发出 4 个同源请求：文档页面本身、`rapidoc-min.js`、语言包 `lang/zh.js`、以及 `SpecUrl` 指向的 OpenAPI 文档（默认 `/openapi/v1.json`）；
+- 脚本包、声明文件、语言包都在程序集内嵌资源里，不访问 CDN、不加载外部字体或图片（RapiDoc 的图标与样式随脚本包自带）；
+- 库代码不包含任何 HTTP 客户端调用，仅依赖 `Microsoft.AspNetCore.App` 共享框架，没有外部 NuGet 依赖。
+
+少数情况下浏览器会发起额外的网络请求，均由页面功能或你的配置决定，而非本库：
+
+| 触发 | 请求地址 |
+| :--- | :--- |
+| 点击"试用"发送请求 | OpenAPI 文档中 `servers` 定义的地址（即你的 API） |
+| OAuth 获取令牌 | OAuth 配置中的 `authUrl` / `tokenUrl` / `refreshUrl` |
+| 页面语言不是英文 | 同源的 `lang/<code>.js`（由本应用内嵌提供） |
+
+可选配置 `Assets = RapiDocAssets.Cdn` / `FromUrl(...)` 会让浏览器去 CDN 或你指定的地址加载脚本包——这是显式选择，不是默认行为。若部署环境完全断网，保持默认的 `Bundled` 即可完整使用。
+
 ## 15. 示例项目
 
 两个示例展示同一套"图书管理 API"（查询/新增/删除图书），重点演示**浅色主题**与**中文界面**：

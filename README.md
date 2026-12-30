@@ -2,7 +2,13 @@
 
 在 ASP.NET Core 应用中提供 [RapiDoc](https://rapidocui.com) API 文档页面，面向 OpenAPI 文档，并带可发起请求的控制台。
 
-本项目仿照 `RapiDoc.AspNetCore`（`rapidoc-dotnet` 集成）实现，支持 **.NET 8 及以上**（编译目标为 `net8.0`）。rapidoc 的脚本包、声明文件、`integration.json` 与语言包都以 **gzip 压缩形式内嵌在程序集**中，部署时不需要附带静态文件夹。界面文本默认中文（`zh`）。
+本项目仿照 `RapiDoc.AspNetCore`（`rapidoc-dotnet` 集成）实现，支持 **.NET 8 及以上**（编译目标为 `net8.0`）。rapidoc 的脚本包、声明文件、`integration.json` 与语言包都以 **gzip 压缩形式内嵌在程序集**中，部署时不需要附带静态文件夹；页面打开时只请求本应用的文档地址，**不会向任何外部站点请求脚本、样式、字体或图片**。界面文本默认中文（`zh`）。
+
+![浅色主题中文界面](docs/images/overview.png)
+
+| 接口详情（中文参数与架构） | 试用（请求 / 响应） |
+| :---: | :---: |
+| ![接口详情](docs/images/operation.png) | ![试用响应](docs/images/try.png) |
 
 ```bash
 dotnet add package sevencat.rapidoc
